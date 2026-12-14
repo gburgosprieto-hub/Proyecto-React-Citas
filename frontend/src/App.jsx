@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './layout/MainHeader.jsx';
 import Footer from './layout/MainFooter.jsx';
 
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Profile from './pages/Profile.jsx';
@@ -30,6 +33,7 @@ function App() {
             </main>
 
             <Footer />
+            <ToastContainer position="top-right" autoClose={3000} />
         </BrowserRouter>
     );
 }
