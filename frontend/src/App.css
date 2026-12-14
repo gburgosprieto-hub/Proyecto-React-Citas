@@ -40,3 +40,20 @@ footer {
     padding: 15px;
     text-align: center;
 }
+
+.profile-card {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.profile-card p {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.profile-card p:last-child {
+    border-bottom: none;
+}
