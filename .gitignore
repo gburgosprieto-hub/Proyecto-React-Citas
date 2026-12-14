@@ -1,0 +1,20 @@
+# Backend original
+api-citas-flask/
+
+# Dependencias
+node_modules/
+
+# Compilacion
+dist/
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos del editor
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
