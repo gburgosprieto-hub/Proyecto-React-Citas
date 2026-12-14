@@ -3,7 +3,7 @@ import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../services/authService.js';
 
-function Login() {
+function Login({ onLogin }) {
     const { register, handleSubmit } = useForm();
     const navigate = useNavigate();
 
@@ -11,7 +11,7 @@ function Login() {
         try {
             const response = await login(data);
 
-            sessionStorage.setItem('token', response.access_token);
+            onLogin(response.access_token);
 
             toast.success('Sesion iniciada correctamente');
             navigate('/profile');

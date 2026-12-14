@@ -57,3 +57,16 @@ footer {
 .profile-card p:last-child {
     border-bottom: none;
 }
+
+nav {
+    align-items: center;
+}
+
+nav button {
+    background-color: #194d6b;
+    padding: 8px 15px;
+}
+
+nav button:hover {
+    background-color: #12384e;
+}
