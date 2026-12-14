@@ -2,14 +2,14 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import { register as registerUser } from '../services/authService.js';
+import { formatDate } from '../utils/dateUtils.js';
 
 function Register() {
     const { register, handleSubmit } = useForm();
     const navigate = useNavigate();
 
     async function onSubmit(data) {
-        const parts = data.date.split('-');
-        data.date = `${parts[2]}/${parts[1]}/${parts[0]}`;
+        data.date = formatDate(data.date);
 
         try {
             const response = await registerUser(data);

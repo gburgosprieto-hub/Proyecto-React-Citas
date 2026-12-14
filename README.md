@@ -396,3 +396,102 @@ Se ha comprobado el funcionamiento del registro, inicio de sesión, autenticaci�
 Durante las pruebas no ha sido necesario modificar el código original del backend.
 
 La exploración ha permitido conocer los datos necesarios para cada petición y las respuestas que tendrá que gestionar la aplicación desarrollada en React.
+
+## 9. Instalación y ejecución del frontend
+
+Para ejecutar la aplicación es necesario tener Node.js, NPM y el backend Flask en funcionamiento.
+
+Desde la carpeta principal del proyecto:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+La aplicación estará disponible en:
+
+http://localhost:5173/
+
+Es necesario mantener el backend y el frontend ejecutándose al mismo tiempo.
+
+Para comprobar el código y generar la compilación:
+
+```bash
+npm run lint
+npm run build
+```
+
+## 10. Tecnologías y librerías utilizadas
+
+- HTML5: estructura de la aplicación.
+- CSS3: diseño de las páginas y componentes.
+- JavaScript: lógica de la aplicación.
+- React: creación de componentes y gestión de estados.
+- Vite: entorno de desarrollo y compilación.
+- NPM: gestión de dependencias.
+- Axios: realización de peticiones HTTP.
+- React Router DOM: navegación y protección de rutas.
+- React Hook Form: gestión y validación de formularios.
+- React Toastify: notificaciones de éxito y error.
+- Git y GitHub: control de versiones.
+
+Las tres librerías externas utilizadas para cumplir el requisito obligatorio son React Router DOM, React Hook Form y React Toastify.
+
+## 11. Arquitectura del frontend
+
+El código está dividido en diferentes carpetas para separar las responsabilidades de la aplicación.
+
+- layout: cabecera y pie de página.
+- pages: páginas de la aplicación.
+- components: componentes reutilizables.
+- services: funciones que realizan las peticiones a la API.
+- utils: funciones auxiliares para el formato de fechas.
+
+El archivo App.jsx gestiona las rutas y el estado de autenticación.
+
+El archivo api.js contiene la configuración de Axios.
+
+Se utiliza un proxy de Vite para redirigir las peticiones desde /api hacia el servidor Flask, situado en el puerto 5001, durante el desarrollo local.
+
+## 12. Autenticación
+
+Al iniciar sesión, Flask devuelve un token JWT que se guarda en sessionStorage.
+
+Este token se envía en la cabecera Authorization de las peticiones protegidas.
+
+Cuando el usuario cierra sesión, el token se elimina de sessionStorage y la aplicación vuelve a la pantalla de inicio de sesión.
+
+Las rutas protegidas requieren que exista un token. La validación del token se realiza en el backend.
+
+## 13. Integración de los endpoints
+
+| Método | Endpoint | Página |
+| --- | --- | --- |
+| POST | /register | Registro |
+| POST | /login | Inicio de sesión |
+| GET | /profile | Mi perfil |
+| GET | /centers | Centros |
+| POST | /centers | Centros |
+| POST | /date/create | Mis citas |
+| GET | /date/getByUser | Mis citas |
+| GET | /dates | Todas las citas |
+| POST | /date/getByDay | Todas las citas |
+| POST | /date/delete | Mis citas |
+
+Se han integrado los diez endpoints disponibles en la API original sin modificar el backend.
+
+## 14. Funcionalidades de la aplicación
+
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Consulta del perfil.
+- Listado de centros médicos.
+- Creación de centros médicos.
+- Reserva de citas.
+- Consulta de citas propias.
+- Consulta de todas las citas.
+- Búsqueda de citas por fecha.
+- Cancelación de citas.
+
+Los datos se obtienen directamente de la API Flask y las operaciones se realizan sobre MongoDB, sin utilizar datos simulados en el frontend.
